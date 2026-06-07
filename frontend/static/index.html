@@ -1,0 +1,17 @@
+<meta charset="UTF-8">
+<h1>Docker 前端页面</h1>
+<p>学号：2023112543、2023112432</p>
+<p>姓名：贾文祥、王都</p>
+
+<button onclick="callBackend()">测试后端通信</button>
+<pre id="result"></pre>
+
+<script>
+function callBackend() {
+  fetch("/api/ping")
+    .then(res => res.json())
+    .then(data => {
+      document.getElementById("result").innerText = JSON.stringify(data, null, 2);
+    });
+}
+</script>
